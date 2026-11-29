@@ -175,7 +175,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
       <div class="left">
         <span id="gps" class="no">GPS</span><span id="sig"><i></i><i></i><i></i><i></i></span>
         <svg id="spdsvg" viewBox="0 -150 345 150" preserveAspectRatio="xMidYMax meet" width="214" height="150">
-          <text class="sg ghost" x="0" y="0" font-size="150" fill="#2a3cc4">888</text>
+          <text class="sg ghost" x="0" y="0" font-size="150" fill="#2a3cc4">188</text>
           <text id="spd" class="sg" x="0" y="0" font-size="150" fill="#f2f5ff">!--</text>
         </svg>
         <div id="kv"></div>
@@ -201,7 +201,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
   </div></div>
   <div id="toast"></div>
   <div class="bar">
-    <span class="ver">Ver 2.0</span>
+    <span class="ver">Ver 2.1</span>
     <button class="bb" id="zero" type="button">水平リセット</button>
     <span id="zst">水平：未設定</span>
     <button class="bb" id="rev" type="button">上下反転</button>
@@ -214,7 +214,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 
 <div class="op" id="op" role="dialog" aria-label="ご利用の前に">
   <span class="lgo"><img class="lg" alt="Moto Meter V" src="assets/logo.webp"><span class="tm2">™</span></span>
-  <div class="y">モトメーター V™　Ver 2.0</div>
+  <div class="y">モトメーター V™　Ver 2.1</div>
   <div class="land">横画面専用アプリです<span>スマホを横向きにしてお使いください</span></div>
 
   <div class="warn">
@@ -322,7 +322,7 @@ function speedFrom(pos,p,t){
   if(s!=null&&isFinite(s)&&s>=0)v=s*3.6;
   else if(spPrev&&t-spPrev.t>=1000){const d=dist(spPrev,p);if(pos.coords.accuracy<=30)v=d/((t-spPrev.t)/1000)*3.6}
   if(!spPrev||t-spPrev.t>=1000)spPrev={lat:p.lat,lon:p.lon,t};
-  if(v!==null){if(v<3)v=0;kmh=Math.min(v,999)}
+  if(v!==null){if(v<3)v=0;kmh=Math.min(v,199)}/* Ver 2.1：100の位は「1」だけなので最高199 */
 }
 function drawSpeed(){
   const fresh=Date.now()-lastFix<6000;
