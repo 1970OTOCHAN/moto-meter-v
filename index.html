@@ -74,7 +74,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 #gps.no{color:#9aa3d6}
 #kb{position:absolute;left:8px;top:40px;bottom:46px;width:38px;border:0;background:none;padding:0;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 #kb svg{width:36px;height:32px;flex:none}
-#kv{position:absolute;left:20px;bottom:28px;width:210px;height:130px;display:none;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(6,1fr);border-radius:4px;overflow:hidden;z-index:4;filter:blur(1.5px);background:#3346cc}
+#kv{position:absolute;right:44px;bottom:22px;width:232px;height:160px;display:none;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(6,1fr);border-radius:16px;overflow:hidden;z-index:4;filter:blur(1.5px);background:#3346cc}
 #kv.on{display:grid}
 #kd{position:absolute;left:50%;top:calc(50% + 21px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2f7bff;box-shadow:0 0 4px #2f7bff;display:none}
 #kb.on #kd{display:block}
@@ -83,7 +83,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 #sig i{display:block;width:4px;background:#2c3dbf;border-radius:1px}
 #sig i:nth-child(1){height:5px}#sig i:nth-child(2){height:8px}#sig i:nth-child(3){height:11px}#sig i:nth-child(4){height:15px}
 #sig i.on{background:#f2f5ff}
-#spdsvg{position:absolute;left:18px;bottom:30px;overflow:hidden}
+#spdsvg{position:absolute;right:48px;bottom:26px;overflow:hidden}
 .mid{flex:1;display:flex;flex-direction:column;min-width:0}
 .clkW{position:relative;flex:none;padding:0 14px 3px 2px;border-bottom:2px solid var(--line)}
 .clkW i{position:absolute;right:2px;bottom:-2px;width:2px;height:40px;background:var(--line);transform:rotate(18deg);transform-origin:bottom}
@@ -174,7 +174,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
       </div>
       <div class="left">
         <span id="gps" class="no">GPS</span><span id="sig"><i></i><i></i><i></i><i></i></span>
-        <svg id="spdsvg" viewBox="0 -150 345 150" preserveAspectRatio="xMidYMax meet" width="214" height="150">
+        <svg id="spdsvg" viewBox="0 -150 345 150" preserveAspectRatio="xMidYMax meet" width="257" height="180">
           <text class="sg ghost" x="0" y="0" font-size="150" fill="#2a3cc4">188</text>
           <text id="spd" class="sg" x="0" y="0" font-size="150" fill="#f2f5ff">!--</text>
         </svg>
@@ -201,7 +201,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
   </div></div>
   <div id="toast"></div>
   <div class="bar">
-    <span class="ver">Ver 2.1</span>
+    <span class="ver">Ver 2.2</span>
     <button class="bb" id="zero" type="button">水平リセット</button>
     <span id="zst">水平：未設定</span>
     <button class="bb" id="rev" type="button">上下反転</button>
@@ -214,7 +214,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 
 <div class="op" id="op" role="dialog" aria-label="ご利用の前に">
   <span class="lgo"><img class="lg" alt="Moto Meter V" src="assets/logo.webp"><span class="tm2">™</span></span>
-  <div class="y">モトメーター V™　Ver 2.1</div>
+  <div class="y">モトメーター V™　Ver 2.2</div>
   <div class="land">横画面専用アプリです<span>スマホを横向きにしてお使いください</span></div>
 
   <div class="warn">
