@@ -70,7 +70,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 .body{position:relative;z-index:2;flex:1;min-height:0;display:flex;padding:0 14px 6px 14px;gap:10px}
 .date{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;z-index:3}
 .left{width:280px;flex:none;position:relative}
-#gps{position:absolute;top:26px;left:0;color:#7dff9a;font-size:15px;font-weight:bold}
+#gps{position:absolute;top:12px;left:0;color:#7dff9a;font-size:15px;font-weight:bold}
 #gps.no{color:#9aa3d6}
 #kb{position:absolute;left:8px;top:40px;bottom:46px;width:38px;border:0;background:none;padding:0;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 #kb svg{width:36px;height:32px;flex:none}
@@ -79,7 +79,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 #kd{position:absolute;left:50%;top:calc(50% + 21px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2f7bff;box-shadow:0 0 4px #2f7bff;display:none}
 #kb.on #kd{display:block}
 /* GPSの電波の目安（Ver 0.8）：位置の誤差から4本の棒で表示 */
-#sig{position:absolute;top:28px;left:38px;display:flex;align-items:flex-end;gap:2px;height:15px}
+#sig{position:absolute;top:14px;left:38px;display:flex;align-items:flex-end;gap:2px;height:15px}
 #sig i{display:block;width:4px;background:#2c3dbf;border-radius:1px}
 #sig i:nth-child(1){height:5px}#sig i:nth-child(2){height:8px}#sig i:nth-child(3){height:11px}#sig i:nth-child(4){height:15px}
 #sig i.on{background:#f2f5ff}
@@ -201,7 +201,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
   </div></div>
   <div id="toast"></div>
   <div class="bar">
-    <span class="ver">Ver 2.2</span>
+    <span class="ver">Ver 2.3</span>
     <button class="bb" id="zero" type="button">水平リセット</button>
     <span id="zst">水平：未設定</span>
     <button class="bb" id="rev" type="button">上下反転</button>
@@ -214,7 +214,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 
 <div class="op" id="op" role="dialog" aria-label="ご利用の前に">
   <span class="lgo"><img class="lg" alt="Moto Meter V" src="assets/logo.webp"><span class="tm2">™</span></span>
-  <div class="y">モトメーター V™　Ver 2.2</div>
+  <div class="y">モトメーター V™　Ver 2.3</div>
   <div class="land">横画面専用アプリです<span>スマホを横向きにしてお使いください</span></div>
 
   <div class="warn">
