@@ -74,7 +74,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 #gps.no{color:#9aa3d6}
 #kb{position:absolute;left:8px;top:40px;bottom:46px;width:38px;border:0;background:none;padding:0;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 #kb svg{width:36px;height:32px;flex:none}
-#kv{position:absolute;left:20px;bottom:28px;width:210px;height:130px;display:none;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(6,1fr);border-radius:4px;overflow:hidden;z-index:4;filter:blur(1.5px);background:#3346cc}
+#kv{position:absolute;left:20px;bottom:28px;width:210px;height:130px;display:none;grid-template-columns:repeat(27,1fr);grid-template-rows:repeat(18,1fr);border-radius:4px;overflow:hidden;z-index:4;filter:blur(.6px);background:#3346cc}
 #kv.on{display:grid}
 #kd{position:absolute;left:50%;top:calc(50% + 21px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2f7bff;box-shadow:0 0 4px #2f7bff;display:none}
 #kb.on #kd{display:block}
@@ -118,7 +118,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 #lcd.day #sig i{background:#2a2a2a}
 #lcd.day #sig i.on{background:#f2f5ff}
 #lcd.day #trst{background:rgba(40,40,40,.7)}
-#lcd.day #kv{filter:blur(1.5px) grayscale(1) brightness(.55)}
+#lcd.day #kv{filter:blur(.6px) grayscale(1) brightness(.55)}
 /* Ver 1.3：文字と数字を少し太く */
 #lcd .sg{-webkit-text-stroke:.7px currentColor}
 #spd{stroke:#f2f5ff;stroke-width:2.5;stroke-linejoin:round}
@@ -201,7 +201,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
   </div></div>
   <div id="toast"></div>
   <div class="bar">
-    <span class="ver">Ver 1.8</span>
+    <span class="ver">Ver 1.9</span>
     <button class="bb" id="zero" type="button">水平リセット</button>
     <span id="zst">水平：未設定</span>
     <button class="bb" id="rev" type="button">上下反転</button>
@@ -214,7 +214,7 @@ body{background:#000;color:var(--ink);font-family:var(--f-ui);overflow:hidden;us
 
 <div class="op" id="op" role="dialog" aria-label="ご利用の前に">
   <span class="lgo"><img class="lg" alt="Moto Meter V" src="assets/logo.webp"><span class="tm2">™</span></span>
-  <div class="y">モトメーター V™　Ver 1.8</div>
+  <div class="y">モトメーター V™　Ver 1.9</div>
   <div class="land">横画面専用アプリです<span>スマホを横向きにしてお使いください</span></div>
 
   <div class="warn">
@@ -317,6 +317,10 @@ function dist(a,b){const R=6371000,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lon-
 let spPrev=null,kmh=null,intro=false;
 let kOn=false,kAuto=false,kFl=false,kFlT=0;
 function kShow(){$("kv").classList.toggle("on",kOn&&(kAuto||kFl))}
+/* Ver 1.9：細かいマス（27×18）にして、かかっている間は0.15秒ごとに色を入れ替えて動かす */
+const KC=["#2232b8","#2a3cc4","#3346cc","#3d50d8","#4a5ee0","#5a6ee6","#6a7eea"];
+function kMix(){for(const d of $("kv").children)d.style.background=KC[Math.floor(Math.random()*KC.length)]}
+setInterval(()=>{if($("kv").classList.contains("on"))kMix()},150);
 function speedFrom(pos,p,t){
   const s=pos.coords.speed;let v=null;
   if(s!=null&&isFinite(s)&&s>=0)v=s*3.6;
@@ -578,8 +582,9 @@ showBike();
 $("bikeBox").addEventListener("click",()=>{bikeI=(bikeI+1)%BIKES.length;store.set("mmv_bike",BIKES[bikeI][0]);showBike();toast("バイクの色："+BIKES[bikeI][1]+"（絵をタップで切り替え）")});
 
 {
-  const m=$("kv"),C=["#2232b8","#2a3cc4","#3346cc","#3d50d8","#4a5ee0","#5a6ee6","#6a7eea"];
-  for(let i=0;i<54;i++){const d=document.createElement("div");d.style.background=C[Math.floor(Math.random()*C.length)];m.appendChild(d)}
+  const m=$("kv");
+  for(let i=0;i<486;i++)m.appendChild(document.createElement("div"));
+  kMix();
   /* Ver 1.8：オンの間は青い点。オンにした瞬間に約1秒だけかけて外す。
      走行中は 20km/h以上でかけ、15km/h以下に下がったら外す */
   kOn=store.get("mmv_k")==="1";$("kb").classList.toggle("on",kOn);kShow();
